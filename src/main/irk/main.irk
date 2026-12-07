@@ -1,0 +1,17 @@
+подключить com.badlogic.gdx.ApplicationAdapter
+подключить com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application
+подключить com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration
+подключить com.badlogic.gdx.utils.ScreenUtils
+подключить com.badlogic.gdx.graphics.OrthographicCamera
+подключить com.badlogic.gdx.graphics.glutils.ShapeRenderer
+подключить com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType
+подключить игра.Игра
+
+
+пусть настройки = новый Lwjgl3ApplicationConfiguration()
+
+настройки.setTitle("Junon Evoluted")
+настройки.setWindowedMode(1280, 720)
+настройки.setForegroundFPS(60)
+
+пусть приложение = новый Lwjgl3Application(новый Игра(), настройки)
