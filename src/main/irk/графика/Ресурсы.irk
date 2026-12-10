@@ -1,0 +1,48 @@
+модуль графика
+подключить com.badlogic.gdx.graphics.Texture
+подключить com.badlogic.gdx.graphics.Pixmap
+подключить com.badlogic.gdx.graphics.Pixmap.Format
+подключить com.badlogic.gdx.graphics.g2d.TextureRegion
+
+функция белый_пиксель(): Texture {
+    пусть изображение = новый Pixmap(1, 1, Format.RGBA8888)
+    изображение.setColor(1.0f, 1.0f, 1.0f, 1.0f)
+    изображение.fill()
+    пусть текстура = новый Texture(изображение)
+    изображение.dispose()
+    вернуть текстура
+}
+
+класс Ресурсы {
+    свойство трава1 пусть = новый Texture("assets/sprites/floors/floor-grass1.png")
+    свойство трава2 пусть = новый Texture("assets/sprites/floors/floor-grass2.png")
+    свойство трава3 пусть = новый Texture("assets/sprites/floors/floor-grass3.png")
+    приватный пусть тело_игрока = новый Texture("assets/sprites/units/unit-player.png")
+    приватный пусть тело_врага = новый Texture("assets/sprites/units/unit-marauder.png")
+    приватный пусть рука_игрока = новый Texture("assets/sprites/units/hand-player-single.png")
+    приватный пусть рука_врага = новый Texture("assets/sprites/units/hand-marauder-single.png")
+    приватный пусть автомат = новый Texture("assets/sprites/weapons/weapon-ak12.png")
+    приватный пусть пистолет = новый Texture("assets/sprites/weapons/weapon-g17.png")
+    свойство тень пусть = новый Texture("assets/sprites/units/shadow-unit.png")
+    свойство белая: Texture пусть = белый_пиксель()
+    свойство игрок_регион пусть = новый TextureRegion(тело_игрока)
+    свойство враг_регион пусть = новый TextureRegion(тело_врага)
+    свойство рука_игрока_регион пусть = новый TextureRegion(рука_игрока)
+    свойство рука_врага_регион пусть = новый TextureRegion(рука_врага)
+    свойство автомат_регион пусть = новый TextureRegion(автомат)
+    свойство пистолет_регион пусть = новый TextureRegion(пистолет)
+
+    функция освободить(): ничего {
+        трава1.dispose()
+        трава2.dispose()
+        трава3.dispose()
+        тело_игрока.dispose()
+        тело_врага.dispose()
+        рука_игрока.dispose()
+        рука_врага.dispose()
+        автомат.dispose()
+        пистолет.dispose()
+        тень.dispose()
+        белая.dispose()
+    }
+}

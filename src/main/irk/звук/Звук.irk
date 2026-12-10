@@ -1,0 +1,27 @@
+модуль звук
+подключить com.badlogic.gdx.Gdx
+подключить com.badlogic.gdx.audio.Sound
+подключить мир.Мир
+
+класс Звук {
+    приватный пусть выстрел_игрока: Sound = Gdx.audio.newSound(Gdx.files.internal("assets/audio/sounds/shoot/shootSalvo.ogg"))
+    приватный пусть выстрел_врага: Sound = Gdx.audio.newSound(Gdx.files.internal("assets/audio/sounds/shoot/shootDuo.ogg"))
+    приватный пусть зарядка: Sound = Gdx.audio.newSound(Gdx.files.internal("assets/audio/sounds/block/payloadDrop1.ogg"))
+    приватный пусть удар: Sound = Gdx.audio.newSound(Gdx.files.internal("assets/audio/sounds/block/shieldHit.ogg"))
+    приватный перем предыдущие = 0
+
+    функция обновить(мир: Мир): ничего {
+        если мир.выстрел_игрока { выстрел_игрока.play(0.45f) }
+        если мир.выстрел_врага { выстрел_врага.play(0.35f) }
+        если мир.зарядка_игрока { зарядка.play(0.45f) }
+        если мир.бой.попадания > предыдущие { удар.play(0.4f) }
+        предыдущие = мир.бой.попадания
+    }
+    функция сбросить(): ничего { предыдущие = 0 }
+    функция освободить(): ничего {
+        выстрел_игрока.dispose()
+        выстрел_врага.dispose()
+        зарядка.dispose()
+        удар.dispose()
+    }
+}

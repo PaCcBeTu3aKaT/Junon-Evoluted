@@ -1,21 +1,40 @@
 модуль графика
-
 подключить com.badlogic.gdx.graphics.OrthographicCamera
-подключить com.badlogic.gdx.math.Matrix4
-
+подключить com.badlogic.gdx.math.MathUtils
+подключить com.badlogic.gdx.math.Vector3
+подключить com.badlogic.gdx.utils.viewport.ExtendViewport
 
 класс Камера {
+    свойство основа: OrthographicCamera пусть = новый OrthographicCamera()
+    приватный пусть область = новый ExtendViewport(160.0f, 90.0f, основа)
+    приватный пусть точка = новый Vector3()
+    приватный перем дрожь = 0.0f
+    приватный перем фаза = 0.0f
 
-    приватный пусть основа = новый OrthographicCamera()
+    функция встряхнуть(время: дробное32, выстрел: логическое): ничего {
+        фаза += время
+        дрожь = MathUtils.clamp(дрожь - время, 0.0f, 0.1f)
+        если выстрел { дрожь = 0.1f }
+        пусть амплитуда = дрожь * 1.1f
+        основа.position.x += MathUtils.sin(фаза * 91.2f) * амплитуда
+        основа.position.y += MathUtils.sin(фаза * 75.4f + 1.9f) * амплитуда
+        основа.update()
+    }
 
-    функция настроить(): ничего {
-        основа.setToOrtho(ложь, 160.0f, 90.0f)
+    функция размер(ширина: целое32, высота: целое32): ничего {
+        область.update(ширина, высота, ложь)
     }
     функция следовать(x: дробное32, y: дробное32): ничего {
         основа.position.set(x, y, 0.0f)
         основа.update()
     }
-    функция матрица(): Matrix4 {
-        вернуть основа.combined
+    функция масштаб(шаг: дробное32): ничего {
+        основа.zoom = MathUtils.clamp(основа.zoom + шаг * 0.1f, 0.65f, 2.0f)
+        основа.update()
+    }
+    функция курсор(x: целое32, y: целое32): Vector3 {
+        точка.set(x, y, 0.0f)
+        область.unproject(точка)
+        вернуть точка
     }
 }

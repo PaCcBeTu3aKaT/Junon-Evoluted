@@ -1,40 +1,32 @@
-
 модуль управление
-
 подключить com.badlogic.gdx.Gdx
 подключить com.badlogic.gdx.Input.Keys
-подключить персонажи.Игрок
-подключить com.badlogic.gdx.math.Vector2
+подключить com.badlogic.gdx.Input.Buttons
+подключить com.badlogic.gdx.InputAdapter
+подключить графика.Камера
+подключить мир.Мир
 
-класс Управление {
-
-    приватный пусть направление = новый Vector2()
-
-    функция обновить(игрок: Игрок, время: дробное32): ничего {
-
-        направление.set(0.0f, 0.0f)
-
-        если Gdx.input.isKeyPressed(Keys.W) {
-            направление.y += 1.0f
+класс Управление наследует InputAdapter {
+    свойство прокрутка: дробное32 перем = 0.0f
+    переопределить функция scrolled(amountX: дробное32, amountY: дробное32): логическое {
+        прокрутка += amountY
+        вернуть истина
+    }
+    функция обновить(мир: Мир, камера: Камера, время: дробное32): ничего {
+        перем dx = 0.0f
+        перем dy = 0.0f
+        если Gdx.input.isKeyPressed(Keys.W) { dy += 1.0f }
+        если Gdx.input.isKeyPressed(Keys.S) { dy -= 1.0f }
+        если Gdx.input.isKeyPressed(Keys.D) { dx += 1.0f }
+        если Gdx.input.isKeyPressed(Keys.A) { dx -= 1.0f }
+        мир.переместить(dx, dy, время)
+        если прокрутка != 0.0f {
+            камера.масштаб(прокрутка)
+            прокрутка = 0.0f
         }
-
-        если Gdx.input.isKeyPressed(Keys.A) {
-            направление.x -= 1.0f
-        }
-
-        если Gdx.input.isKeyPressed(Keys.S) {
-            направление.y -= 1.0f
-        }
-
-        если Gdx.input.isKeyPressed(Keys.D) {
-            направление.x += 1.0f
-        }
-
-        направление.nor()
-
-        пусть шаг = игрок.скорость * время
-
-        игрок.x += направление.x * шаг
-        игрок.y += направление.y * шаг
+        камера.следовать(мир.игрок.тело.x, мир.игрок.тело.y)
+        пусть курсор = камера.курсор(Gdx.input.getX(), Gdx.input.getY())
+        мир.прицелиться(курсор.x, курсор.y)
+        мир.обновить(время, Gdx.input.isButtonPressed(Buttons.LEFT), Gdx.input.isKeyJustPressed(Keys.R))
     }
 }

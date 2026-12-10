@@ -1,0 +1,10 @@
+подключить игра.Игра
+подключить com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application
+подключить com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration
+
+пусть настройки = новый Lwjgl3ApplicationConfiguration()
+настройки.setTitle("Junon Evoluted — Irkut Edition")
+настройки.setWindowedMode(1280, 720)
+настройки.setForegroundFPS(60)
+настройки.useVsync(истина)
+пусть приложение = новый Lwjgl3Application(новый Игра(), настройки)

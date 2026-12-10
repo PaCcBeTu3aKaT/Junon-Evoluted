@@ -1,10 +1,10 @@
 [project]
-name = "Junon Evoluted"
-version = "0.1.0"
+name = "Junon"
+version = "0.1.4"
 kind = "application"
 
 [build]
 target = "jvm"
 jvm_target = 27
-entry = "src/main/irk/main.irk"
+entry = "src/main/irk/Launcher.irk"
 gradle_integration = "managed"
